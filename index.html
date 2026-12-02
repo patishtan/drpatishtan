@@ -321,6 +321,12 @@ a.crop-card .state { color: var(--accent); }
 .facts dd b { font-family: var(--display); font-size: 1.25rem; color: var(--c); font-weight: 700; }
 
 /* services */
+.tbx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tbx-link { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px; align-content: start; text-decoration: none; color: var(--ink); }
+.tbx-link:hover { border-color: var(--accent); }
+.tbx-link p { color: var(--muted); font-size: .95rem; }
+.tbx-link .host { font-family: var(--mono); font-size: .75rem; color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .tbx-grid { grid-template-columns: minmax(0, 1fr); } }
 .svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 
 /* contact */
@@ -474,7 +480,7 @@ footer .wrap { padding-block: 24px; display: flex; justify-content: space-betwee
     </figure>
     <div class="stack">
       <h2>Cultivos con los que he trabajado</h2>
-      <div class="crops"><span>Arroz</span><a href="#cana-de-azucar" style="text-decoration:none"><span>Caña de azúcar →</span></a><span>Cártamo</span><span>Maíz</span><span>Soya</span><span>Sorgo</span></div>
+      <div class="crops"><a href="#arroz" style="text-decoration:none"><span>Arroz →</span></a><a href="#cana-de-azucar" style="text-decoration:none"><span>Caña de azúcar →</span></a><span>Cártamo</span><span>Maíz</span><span>Soya</span><span>Sorgo</span></div>
     </div>
     <div class="stack">
       <h2>Publicaciones</h2>
@@ -663,11 +669,51 @@ footer .wrap { padding-block: 24px; display: flex; justify-content: space-betwee
     </div>
     <div class="crop-cards">
       <a class="crop-card" href="#cana-de-azucar"><h3>Caña de azúcar</h3><span class="sci">Saccharum spp.</span><span class="state">Ver página →</span></a>
-      <div class="crop-card"><h3>Arroz</h3><span class="sci">Oryza sativa</span><span class="state">Página en preparación</span></div>
+      <a class="crop-card" href="#arroz"><h3>Arroz</h3><span class="sci">Oryza sativa</span><span class="state">Ver página →</span></a>
       <div class="crop-card"><h3>Sorgo</h3><span class="sci">Sorghum bicolor</span><span class="state">Página en preparación</span></div>
       <div class="crop-card"><h3>Maíz</h3><span class="sci">Zea mays</span><span class="state">Página en preparación</span></div>
       <div class="crop-card"><h3>Soya</h3><span class="sci">Glycine max</span><span class="state">Página en preparación</span></div>
       <div class="crop-card"><h3>Cártamo</h3><span class="sci">Carthamus tinctorius</span><span class="state">Página en preparación</span></div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       ARROZ — editar aquí el contenido de esta página.
+       Para agregar un recurso, copia un <a class="tbx-link">.
+       ====================================================== -->
+  <section class="view" id="v-arroz" hidden>
+    <div class="stack">
+      <p class="crumbs"><a href="#cultivos">Cultivos</a><span>/</span><span>Arroz</span></p>
+      <h1>Arroz</h1>
+      <p class="lead">Estudio la tolerancia del arroz a la salinidad, la sequía y la baja fertilidad, desde el genoma hasta la parcela: GWAS para encontrar marcadores, fenotipado en hidroponía e invernadero y ensayos de campo.</p>
+    </div>
+
+    <div class="gallery">
+      <figure><img src="img/invernadero-hidroponia.jpg" width="1200" height="800" loading="lazy" alt="Bandejas de hidroponía con plántulas de arroz en un invernadero"><figcaption class="cap">Fenotipado de arroz en hidroponía, en invernadero.</figcaption></figure>
+      <figure><img src="img/plantulas-arroz.jpg" width="1200" height="800" loading="lazy" alt="Plántulas de arroz en solución nutritiva, con etiquetas de cada accesión"><figcaption class="cap">Plántulas de distintas accesiones en solución nutritiva.</figcaption></figure>
+      <figure><img src="img/arroz-campo.jpg" width="1200" height="800" loading="lazy" alt="Cultivo de arroz en campo con panículas maduras"><figcaption class="cap">Arroz en campo, cerca de la cosecha.</figcaption></figure>
+    </div>
+
+    <div class="stack">
+      <h2>Líneas de trabajo</h2>
+      <div class="lines">
+        <article class="line" style="--k: var(--c-sodio)"><h3>Genética de la tolerancia a la salinidad</h3><p>Con estudios de asociación del genoma completo (GWAS) identifiqué marcadores ligados a la tolerancia a la salinidad en arroz (Patishtan et al., 2018, <i>Plant, Cell &amp; Environment</i>).</p><div class="tags"><span class="tag">GWAS</span><span class="tag">SNP</span><span class="tag">Na⁺/K⁺</span></div></article>
+        <article class="line" style="--k: var(--c-nitrogeno)"><h3>Nutrición y sanidad</h3><p>Estudio cómo las dosis de fertilización y el desbalance nutricional cambian la incidencia y severidad del daño por hongos en líneas de arroz.</p><div class="tags"><span class="tag">fertilización</span><span class="tag">hongos</span><span class="tag">eficiencia nutrimental</span></div></article>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2>Genómica y ómicas de arroz</h2>
+      <p>Bases de datos para genes, variación, expresión, redes y mejoramiento molecular del arroz. Todos los enlaces abren en otra pestaña. Las herramientas generales de genómica están en el <a href="toolbox.html">Toolbox</a>.</p>
+      <div class="tbx-grid">
+      <a class="tbx-link" href="https://rapdb.dna.affrc.go.jp/" target="_blank" rel="noopener"><h3>RAP-DB</h3><p>Anotación de referencia del genoma de arroz (Nipponbare, IRGSP-1.0): genes, transcritos e identificadores Os.</p><span class="host">rapdb.dna.affrc.go.jp ↗</span></a>
+      <a class="tbx-link" href="https://oryza.gramene.org/" target="_blank" rel="noopener"><h3>Gramene Oryza</h3><p>Genómica comparada de las especies de Oryza: genes, variación, sintenia y ortólogos.</p><span class="host">oryza.gramene.org ↗</span></a>
+      <a class="tbx-link" href="https://archive.gramene.org/qtl/" target="_blank" rel="noopener"><h3>Gramene QTL (archivo)</h3><p>Archivo de QTL de arroz y otros cereales, ligados a rasgos y marcadores.</p><span class="host">archive.gramene.org ↗</span></a>
+      <a class="tbx-link" href="https://www.mbkbase.org/rice/genotype" target="_blank" rel="noopener"><h3>MBKbase-rice</h3><p>Base para mejoramiento molecular: genotipos, variantes y fenotipos de germoplasma de arroz.</p><span class="host">mbkbase.org ↗</span></a>
+      <a class="tbx-link" href="https://ngdc.cncb.ac.cn/ic4r/search" target="_blank" rel="noopener"><h3>IC4R</h3><p>Information Commons for Rice: expresión, variación y anotación integradas por gen.</p><span class="host">ngdc.cncb.ac.cn ↗</span></a>
+      <a class="tbx-link" href="https://bis.zju.edu.cn/ricenetdb/" target="_blank" rel="noopener"><h3>RiceNetDB</h3><p>Redes de regulación e interacción génica y proteica en arroz.</p><span class="host">bis.zju.edu.cn ↗</span></a>
+      <a class="tbx-link" href="https://riceome.hzau.edu.cn/" target="_blank" rel="noopener"><h3>Riceome</h3><p>Recursos ómicos de arroz de la Universidad Agrícola de Huazhong.</p><span class="host">riceome.hzau.edu.cn ↗</span></a>
+      </div>
     </div>
   </section>
 
@@ -1132,14 +1178,14 @@ footer .wrap { padding-block: 24px; display: flex; justify-content: space-betwee
 
 <script>
 (function () {
-  var views = ["inicio", "trayectoria", "investigacion", "nutricion", "cultivos", "cana-de-azucar", "docencia", "servicios", "contacto"];
+  var views = ["inicio", "trayectoria", "investigacion", "nutricion", "cultivos", "cana-de-azucar", "arroz", "docencia", "servicios", "contacto"];
   function show() {
     var h = (location.hash || "").slice(1), sub = "";
     if (h.indexOf("/") > 0) { sub = h.slice(h.indexOf("/") + 1); h = h.slice(0, h.indexOf("/")); }
     if (views.indexOf(h) < 0) h = "inicio";
     views.forEach(function (v) { document.getElementById("v-" + v).hidden = v !== h; });
     document.querySelectorAll("nav.main a").forEach(function (a) {
-      var navKey = h === "cana-de-azucar" ? "cultivos" : h;
+      var navKey = (h === "cana-de-azucar" || h === "arroz") ? "cultivos" : h;
       if (a.getAttribute("href") === "#" + navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     window.scrollTo(0, 0);
