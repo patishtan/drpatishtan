@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Suelos: salinidad y sodicidad, fertilidad, agricultura de conservación e interpretación de análisis de suelo, con recursos y herramientas. Dr. Juan Patishtan, INIFAP.">
+<title>Suelos · Dr. Juan Patishtan</title>
+<link rel="canonical" href="https://patishtan.github.io/drpatishtan/suelos.html">
+<meta name="author" content="Juan Patishtan Pérez">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suelos · Dr. Juan Patishtan">
+<meta property="og:description" content="Suelos salinos y sódicos, fertilidad y agricultura de conservación, con una calculadora de rendimiento bajo salinidad y recursos.">
+<meta property="og:url" content="https://patishtan.github.io/drpatishtan/suelos.html">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column with a sticky top nav; views routed on the hash. Palette: Midnight Luxe, Soft Ivory, verde pino, café, Oceanic Luxe, Warm Clay, salvia, arena, gris cálido. */
+:root {
+  --bg: #F4EFE6;
+  --surface: #FBF8F2;
+  --ink: #0F1B2E;
+  --muted: #4A4A46;
+  --line: #E0D4C2;
+  --accent: #A9553A;
+  --accent-fill: #C56F4E;
+  --accent-ink: #0F1B2E;
+  --soft: #EBE2D4;
+  --ph: #9a5b00;
+  --h1: #0F1B2E;
+  --h2: #1E3A2E;
+  --h3: #6B4A2E;
+  --th-bg: #2D415A;
+  --th-ink: #F4EFE6;
+  --sage: #6B7F67;
+  --sand: #D5C4AE;
+  /* cycle colours, kept from the Wix page */
+  --c-agua: #0277b6;
+  --c-carbono: #3f4a56;
+  --c-nitrogeno: #6d3fd1;
+  --c-fosforo: #c24e0c;
+  --c-potasio: #15843d;
+  --c-sodio: #8a5a2b;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1B2E; --surface: #16243A; --ink: #F4EFE6; --muted: #BDB6AA; --line: #2D415A; --accent: #E39373; --accent-fill: #C56F4E; --accent-ink: #0F1B2E; --soft: #1C2C44; --ph: #f0b659; --h1: #F4EFE6; --h2: #A9BCA4; --h3: #D5C4AE; --th-bg: #2D415A; --th-ink: #F4EFE6; --sage: #A9BCA4; --sand: #D5C4AE;
+    --c-agua: #4bb3ec; --c-carbono: #a7b4c2; --c-nitrogeno: #a98af0; --c-fosforo: #f08a4b; --c-potasio: #52c47b; --c-sodio: #d9a066;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1B2E; --surface: #16243A; --ink: #F4EFE6; --muted: #BDB6AA; --line: #2D415A; --accent: #E39373; --accent-fill: #C56F4E; --accent-ink: #0F1B2E; --soft: #1C2C44; --ph: #f0b659; --h1: #F4EFE6; --h2: #A9BCA4; --h3: #D5C4AE; --th-bg: #2D415A; --th-ink: #F4EFE6; --sage: #A9BCA4; --sand: #D5C4AE;
+  --c-agua: #4bb3ec; --c-carbono: #a7b4c2; --c-nitrogeno: #a98af0; --c-fosforo: #f08a4b; --c-potasio: #52c47b; --c-sodio: #d9a066;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; color: var(--h1); }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.1rem); font-weight: 700; color: var(--h2); }
+h3 { font-size: 1.2rem; font-weight: 500; color: var(--h3); }
+p { margin: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ph { color: var(--ph); border-bottom: 1px dashed currentColor; }
+
+/* header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+nav.main { display: flex; gap: 4px; flex-wrap: wrap; }
+nav.main a { font-family: var(--display); font-weight: 500; font-size: .95rem; text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 6px; }
+nav.main a:hover { color: var(--ink); background: var(--soft); }
+nav.main a[aria-current="page"] { color: var(--accent-ink); background: var(--accent-fill); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { padding-block: 40px 64px; }
+section.view { display: grid; gap: 48px; }
+.stack { display: grid; gap: 16px; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+
+/* home hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.hero .stack > * { min-width: 0; }
+.portrait { margin: 0; width: 100%; max-width: 320px; justify-self: center; display: grid; gap: 10px; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: var(--soft); }
+.portrait figcaption { display: flex; justify-content: center; gap: 6px; }
+.portrait figcaption span { font-family: var(--display); font-weight: 700; font-size: .8rem; color: var(--surface); background: var(--c); border-radius: 999px; min-width: 2.2rem; text-align: center; padding: 3px 8px; }
+.ring { width: 100%; max-width: 340px; justify-self: center; }
+.ring text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.ring .orbit { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+@media (prefers-reduced-motion: no-preference) {
+  .ring .spin { transform-origin: 170px 170px; animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; font-family: var(--display); font-weight: 500; text-decoration: none; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); background: transparent; cursor: pointer; font-size: 1rem; }
+.btn.primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+.btn:hover { filter: brightness(1.08); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+.tile p { color: var(--muted); font-size: .98rem; }
+.tile a.more { font-family: var(--display); font-size: .95rem; text-decoration: none; }
+.news { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.news li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.news time { font-family: var(--mono); font-size: .85rem; color: var(--muted); padding-top: 3px; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+
+/* research */
+.lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.line { border-top: 3px solid var(--k, var(--accent)); padding-top: 14px; display: grid; gap: 8px; }
+.line p { color: var(--muted); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-family: var(--mono); font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); }
+.pubs li { padding-block: 14px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.pubs .cite { font-size: 1rem; }
+.pubs .meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* approach: gene-to-field sequence */
+.approach { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: paso; }
+.approach li { counter-increment: paso; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 4px; align-content: start; }
+.approach li::before { content: counter(paso); font-family: var(--mono); font-size: .75rem; color: var(--accent); }
+.approach b { font-family: var(--display); font-weight: 500; font-size: 1.02rem; }
+.approach span { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.crops { display: flex; flex-wrap: wrap; gap: 8px; }
+.crops span { font-family: var(--display); font-size: .95rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+@media (max-width: 760px) { .approach { grid-template-columns: minmax(0, 1fr); } }
+
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gallery figure, .plot { margin: 0; display: grid; gap: 8px; align-content: start; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: var(--soft); }
+.band { margin: 0; display: grid; gap: 8px; }
+.band img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 12px; background: var(--soft); }
+.band.tall img { aspect-ratio: 5 / 2; object-position: center 35%; }
+figcaption.cap { font-size: .9rem; color: var(--muted); line-height: 1.45; }
+.plot .frame { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.plot .frame img { display: block; width: 100%; min-width: 560px; height: auto; }
+@media (max-width: 760px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+
+/* trayectoria */
+.cv { display: grid; gap: 40px; }
+.cv-group { display: grid; gap: 4px; }
+.cv-item { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 20px; padding-block: 16px; border-top: 1px solid var(--line); }
+.cv-item .when { font-family: var(--mono); font-size: .85rem; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.cv-item .what { display: grid; gap: 4px; min-width: 0; }
+.cv-item .where { color: var(--muted); }
+.cv-item .thesis { font-style: italic; }
+.badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 500; font-size: .9rem; padding: 6px 12px; border-radius: 999px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+.badge b { color: var(--accent); font-weight: 700; }
+@media (max-width: 760px) { .cv-item { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* cultivos */
+.crop-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.crop-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px; align-content: start; text-decoration: none; color: var(--ink); }
+a.crop-card:hover { border-color: var(--accent); }
+.crop-card .sci { font-style: italic; color: var(--muted); font-size: .95rem; }
+.crop-card .state { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+a.crop-card .state { color: var(--accent); }
+.el-card { --c: var(--accent); border-top: 4px solid var(--c); }
+.el-card .el-sym { font-family: var(--display); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--c); }
+.el-card p { margin: 0; color: var(--muted); font-size: .98rem; }
+.el-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.el-links a { text-align: center; white-space: nowrap; font-family: var(--mono); font-size: .74rem; text-decoration: none; padding: 9px 4px; border-radius: 6px; border: 1px solid var(--c); color: var(--ink); }
+.el-links a.pri { background: var(--c); color: #fff; }
+.el-links a:hover { filter: brightness(1.08); }
+/* Nutrición: submenú ordenado de módulos */
+.el-menu { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.el-menu a { --c: var(--accent); display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; text-align: center; }
+.el-menu a b { font-family: var(--mono); font-weight: 500; font-size: .7rem; color: var(--muted); }
+.el-menu .el-sym { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: var(--c); }
+.el-menu .el-name { font-family: var(--display); font-size: .9rem; }
+.el-menu a:hover { border-color: var(--c); }
+.el-menu a[aria-current="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.el-menu a[aria-current="true"] .el-sym, .el-menu a[aria-current="true"] b { color: #fff; }
+.el-unit { border-left: 4px solid var(--c); }
+.el-unit .unit-n { color: var(--c); }
+.el-unit .unit-t .el-sym { color: var(--c); }
+.el-hook { margin: 0; color: var(--muted); }
+.tools.tools-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+@media (max-width: 760px) { .el-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tools.tools-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.crumbs { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.stats div { border-top: 2px solid var(--accent); padding-top: 10px; display: grid; gap: 2px; }
+.stats dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stats dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.stats dd small { font-family: var(--body); font-weight: 400; font-size: .85rem; color: var(--muted); display: block; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.tbl table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: .95rem; }
+.tbl th, .tbl td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-family: var(--display); font-weight: 500; font-size: .85rem; color: var(--th-ink); background: var(--th-bg); }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: .9rem; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl .var { font-family: var(--display); font-weight: 500; white-space: nowrap; }
+.tbl .sub { color: var(--muted); font-size: .85rem; }
+.note { font-size: .9rem; color: var(--muted); }
+.acc { display: grid; gap: 8px; }
+.acc details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.acc summary { cursor: pointer; padding: 14px 16px; font-family: var(--display); font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
+.acc details[open] summary::after { content: "–"; }
+.acc .body { padding: 0 16px 16px; display: grid; gap: 10px; }
+.acc .body ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.doclinks { display: flex; gap: 10px; flex-wrap: wrap; }
+.deck { display: grid; gap: 12px; }
+.course-head { display: grid; gap: 12px; }
+.course-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.course-meta div { display: grid; gap: 2px; }
+.course-meta dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.course-meta dd { margin: 0; font-family: var(--display); font-weight: 500; color: var(--ink); }
+.units-title { margin-top: 8px; }
+.units { display: grid; gap: 12px; }
+.unit { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.unit > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 16px; padding: 18px 22px; }
+.unit > summary::-webkit-details-marker { display: none; }
+.unit > summary::after { content: "+"; font-family: var(--mono); color: var(--accent); grid-column: 4; }
+.unit[open] > summary::after { content: "–"; }
+.unit[open] > summary { border-bottom: 1px solid var(--line); }
+.unit-n { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.unit-t { font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--h3); }
+.unit-has { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.unit.soon { display: flex; gap: 16px; align-items: baseline; padding: 16px 22px; border-style: dashed; background: transparent; }
+.unit.soon .unit-t { color: var(--muted); font-weight: 500; font-size: 1.05rem; }
+.unit-body { padding: 20px 22px 22px; display: grid; gap: 18px; }
+.unit h4 { font-family: var(--display); font-weight: 500; font-size: 1rem; margin: 0 0 8px; color: var(--h2); }
+.unit-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.subtopics { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.subtopics li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+.subtopics span { font-family: var(--mono); font-size: .85rem; color: var(--accent); }
+.viewer { display: grid; gap: 12px; }
+@media (hover: none) { .viewer .hint { display: none; } }
+.syllabus { border-top: 1px solid var(--line); padding-top: 10px; }
+.syllabus > summary { cursor: pointer; font-family: var(--display); font-size: .95rem; color: var(--muted); list-style: none; }
+.syllabus > summary::-webkit-details-marker { display: none; }
+.syllabus > summary::before { content: "+ "; font-family: var(--mono); color: var(--accent); }
+.syllabus[open] > summary::before { content: "− "; }
+.syllabus[open] > summary { margin-bottom: 12px; }
+.tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.tool { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; text-align: center; text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
+.tool svg { color: var(--h1); margin-bottom: 4px; }
+.tool span { font-family: var(--display); font-size: .95rem; line-height: 1.2; }
+.tool small { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+.tool:hover { border-color: var(--accent); }
+.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool[aria-pressed="true"] { background: var(--h1); border-color: var(--h1); color: var(--bg); }
+.tool[aria-pressed="true"] svg, .tool[aria-pressed="true"] small { color: var(--bg); }
+@media (max-width: 760px) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tool { padding: 12px 4px 10px; } .tool span { font-size: .8rem; } .tool small { font-size: .62rem; } }
+.seg button b { font-family: var(--mono); font-weight: 500; margin-right: 4px; }
+.eval { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.step { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; background: var(--bg); }
+.step h4 { margin: 0; }
+.step-n { font-family: var(--mono); font-size: .8rem; width: 1.7rem; height: 1.7rem; border-radius: 999px; display: grid; place-items: center; background: var(--h1); color: var(--bg); }
+.step .btn { justify-self: start; }
+.step .btn[aria-disabled="true"] { opacity: .7; }
+@media (max-width: 760px) { .eval { grid-template-columns: minmax(0, 1fr); } }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font-family: var(--display); font-size: .95rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--h1); border-color: var(--h1); color: var(--bg); }
+.viewer .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0F1B2E; }
+.viewer.is-pdf .frame { aspect-ratio: auto; height: min(80vh, 900px); background: #fff; }
+.viewer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.viewer .frame:fullscreen { border: 0; border-radius: 0; }
+.viewer .hint { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.viewer.is-pdf .hint { display: none; }
+@media (max-width: 760px) { .unit-cols { grid-template-columns: minmax(0, 1fr); } .unit > summary { grid-template-columns: minmax(0, 1fr) auto; } .unit > summary::after { grid-column: 2; grid-row: 1; } .unit-has { grid-column: 1; } .viewer.is-pdf .frame { height: 70vh; } }
+.deck .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.deck iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.deck .frame:fullscreen { border-radius: 0; border: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-family: var(--mono); font-size: .78rem; padding: 3px 8px; border-radius: 4px; background: var(--soft); }
+.chips span.iv { outline: 1px solid var(--accent); }
+.dark-fig { margin: 0; display: grid; gap: 8px; }
+.dark-fig img { display: block; width: 100%; height: auto; border-radius: 10px; background: #ffffff; border: 1px solid var(--line); }
+@media (max-width: 760px) { .crop-cards { grid-template-columns: minmax(0, 1fr); } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.steps-v { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; gap: 0; }
+.steps-v li { counter-increment: st; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 12px; padding-block: 12px; border-top: 1px solid var(--line); }
+.steps-v li::before { content: counter(st); font-family: var(--mono); font-size: .85rem; color: var(--accent-ink); background: var(--accent-fill); border-radius: 999px; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; }
+.steps-v b { font-family: var(--display); font-weight: 500; }
+
+/* teaching: cycles explorer */
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.jump { margin-top: 4px; }
+#agroecologia, #cursos, #presentaciones { scroll-margin-top: 80px; }
+.course .code { font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+.explorer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--muted); padding: 14px 10px 12px; cursor: pointer; display: grid; justify-items: center; gap: 2px; border-bottom: 3px solid transparent; font-family: var(--display); font-size: .95rem; }
+.tabs button .sym { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: var(--c); line-height: 1; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--c); background: var(--soft); }
+.tabs button:hover { color: var(--ink); }
+.panel { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; }
+.panel h3 { color: var(--c); font-weight: 700; font-size: 1.4rem; }
+.panel .body { display: grid; gap: 12px; min-width: 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.steps span { font-family: var(--mono); font-size: .8rem; padding: 3px 9px; border: 1px solid var(--c); color: var(--c); border-radius: 4px; }
+.steps i { color: var(--muted); font-style: normal; font-size: .8rem; }
+.facts { display: grid; gap: 10px; align-content: start; border-left: 1px solid var(--line); padding-left: 20px; }
+.facts dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0 0 6px; font-size: .98rem; }
+.facts dd b { font-family: var(--display); font-size: 1.25rem; color: var(--c); font-weight: 700; }
+
+/* services */
+.tbx-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.tbx-jump button { font-family: var(--display); font-size: .9rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.tbx-jump button:hover { background: var(--soft); }
+.tbx-cat { margin-top: 40px; scroll-margin-top: 90px; }
+.tbx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tbx-link { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px; align-content: start; text-decoration: none; color: var(--ink); }
+.tbx-link:hover { border-color: var(--accent); }
+.tbx-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbx-link p { color: var(--muted); font-size: .95rem; }
+.tbx-link .host { font-family: var(--mono); font-size: .75rem; color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .tbx-grid { grid-template-columns: minmax(0, 1fr); } }
+.svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+.card-info { display: grid; gap: 14px; }
+.card-info .row { display: grid; gap: 2px; }
+.copy { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.copy code { font-family: var(--mono); font-size: .95rem; background: var(--soft); padding: 4px 8px; border-radius: 4px; user-select: all; }
+.copy button { font-family: var(--display); font-size: .85rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 14px; }
+label { font-family: var(--display); font-size: .9rem; font-weight: 500; display: grid; gap: 6px; }
+input, textarea, select { font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: 100%; }
+textarea { min-height: 120px; resize: vertical; }
+.status { font-family: var(--mono); font-size: .85rem; color: var(--accent); min-height: 1.3em; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .hero, .contact { grid-template-columns: minmax(0, 1fr); }
+  .ring, .portrait { max-width: 240px; order: -1; }
+  .grid3, .courses, .svc, .lines { grid-template-columns: minmax(0, 1fr); }
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .facts { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+  .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .tabs button { flex: 1 1 20%; padding-inline: 4px; font-size: .78rem; }
+}
+/* suelos */
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.calc form { background: transparent; border: 0; padding: 0; }
+.calc output { font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.calc .bar { height: 12px; border-radius: 999px; background: var(--soft); overflow: hidden; border: 1px solid var(--line); }
+.calc .bar i { display: block; height: 100%; width: 100%; background: var(--sage); transition: width .2s; }
+.calc .res { display: grid; gap: 10px; align-content: start; }
+input[type="range"] { padding: 0; accent-color: var(--accent); }
+.rng { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.kind { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.kind .tile { border-top: 4px solid var(--k); }
+.kind dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; font-size: .95rem; }
+.kind dt { font-family: var(--mono); font-size: .75rem; color: var(--muted); padding-top: 3px; }
+.kind dd { margin: 0; font-family: var(--display); font-weight: 500; }
+@media (max-width: 760px) { .calc, .kind { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html#inicio">
+      <img src="img/logo.svg" width="34" height="34" alt="" style="display:block">
+      Dr. Juan Patishtan
+    </a>
+    <nav class="main" aria-label="Secciones">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#trayectoria">Trayectoria</a>
+      <a href="index.html#investigacion">Investigación</a>
+      <a href="index.html#nutricion">Nutrición</a>
+      <a href="suelos.html" aria-current="page">Suelos</a>
+      <a href="index.html#cultivos">Cultivos</a>
+      <a href="index.html#docencia">Docencia</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="toolbox.html">Toolbox</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="view" id="suelos">
+
+  <div class="stack">
+    <p class="eyebrow">Suelos</p>
+    <h1>Suelos que se regeneran</h1>
+    <p class="lead">El suelo es donde empieza la tolerancia de un cultivo al estrés. Mi trabajo une dos escalas: cómo responden las plantas a suelos salinos, secos o pobres en nutrientes, y cómo manejar esos suelos para que recuperen su estructura, su carbono y su fertilidad.</p>
+    <div class="btns"><a class="btn primary" href="#sl-salinos">Suelos salinos y sódicos</a><a class="btn" href="#sl-recursos">Recursos</a></div>
+  </div>
+
+  <figure class="band"><img src="img/ensayo-salinidad.jpg" width="1200" height="800" alt="Parcelas de arroz con letreros de Salinidad y 10% de fertilización"><figcaption class="cap">Ensayo de salinidad y dosis reducida de fertilización (10%) en arroz.</figcaption></figure>
+
+  <div class="stack">
+    <h2>Lo que estudio en el suelo</h2>
+    <div class="lines">
+      <article class="line" style="--k: var(--c-sodio)"><h3>Salinidad y sodicidad</h3><p>Con GWAS identifiqué marcadores ligados a la tolerancia a la salinidad en arroz. Estudio la exclusión de sodio, el balance Na⁺/K⁺ y el ajuste osmótico, y evalúo variedades de caña de azúcar con concentraciones crecientes de NaCl para seleccionar materiales aptos para suelos salinos.</p><div class="tags"><span class="tag">GWAS</span><span class="tag">Na⁺/K⁺</span><span class="tag">NaCl</span><span class="tag">arroz</span><span class="tag">caña</span></div></article>
+      <article class="line" style="--k: var(--c-nitrogeno)"><h3>Fertilidad y disponibilidad de nutrientes</h3><p>Ensayos con dosis reducidas de fertilización para encontrar genotipos eficientes en el uso de nutrientes, y estudio de cómo el desbalance nutricional del suelo cambia la incidencia de hongos en arroz.</p><div class="tags"><span class="tag">N · P · K</span><span class="tag">eficiencia nutrimental</span><span class="tag">baja fertilidad</span></div></article>
+      <article class="line" style="--k: var(--c-potasio)"><h3>Rotación con abonos verdes</h3><p>Las leguminosas de cobertura fijan nitrógeno, aportan materia orgánica, protegen el suelo entre ciclos y reducen la necesidad de fertilizantes de síntesis.</p><div class="tags"><span class="tag">abonos verdes</span><span class="tag">fijación de N</span><span class="tag">materia orgánica</span></div></article>
+      <article class="line" style="--k: var(--c-carbono)"><h3>Labranza mínima y siembra directa</h3><p>Sembrar sobre rastrojo reduce la erosión y la pérdida de humedad, aumenta el carbono orgánico y la actividad biológica y regenera la estructura del suelo con el paso de los ciclos.</p><div class="tags"><span class="tag">conservación</span><span class="tag">carbono del suelo</span><span class="tag">regeneración</span></div></article>
+    </div>
+  </div>
+
+  <div class="stack" id="sl-salinos" style="scroll-margin-top: 90px">
+    <h2>Suelos salinos y sódicos</h2>
+    <p class="lead">No todo suelo con problemas de sales se maneja igual. La clasificación clásica del Laboratorio de Salinidad de EE. UU. (Richards, 1954) separa tres casos según la conductividad eléctrica del extracto de saturación (CEe), el porcentaje de sodio intercambiable (PSI) y el pH.</p>
+    <div class="kind">
+      <div class="tile" style="--k: var(--c-agua)"><h3>Salino</h3><dl><dt>CEe</dt><dd>≥ 4 dS m⁻¹</dd><dt>PSI</dt><dd>&lt; 15 %</dd><dt>pH</dt><dd>&lt; 8.5</dd></dl><p>Exceso de sales solubles. La planta sufre estrés osmótico y toxicidad iónica. Se corrige con lavado de sales, buen drenaje y agua de riego de calidad.</p></div>
+      <div class="tile" style="--k: var(--c-sodio)"><h3>Sódico</h3><dl><dt>CEe</dt><dd>&lt; 4 dS m⁻¹</dd><dt>PSI</dt><dd>≥ 15 %</dd><dt>pH</dt><dd>&gt; 8.5</dd></dl><p>El sodio dispersa las arcillas: el suelo se sella, se encostra y pierde infiltración. Requiere una enmienda cálcica, como el yeso, antes del lavado.</p></div>
+      <div class="tile" style="--k: var(--c-fosforo)"><h3>Salino-sódico</h3><dl><dt>CEe</dt><dd>≥ 4 dS m⁻¹</dd><dt>PSI</dt><dd>≥ 15 %</dd><dt>pH</dt><dd>≤ 8.5</dd></dl><p>Combina ambos problemas. Si se lava sin enmienda, el suelo puede volverse sódico; primero se aplica calcio y después se lavan las sales.</p></div>
+    </div>
+  </div>
+
+  <div class="stack" id="sl-calc">
+    <h2>¿Cuánto rinde un cultivo en suelo salino?</h2>
+    <p>Cada cultivo tolera la salinidad hasta un umbral; por encima de él, el rendimiento baja en línea recta (modelo de Maas y Hoffman, 1977). Elige un cultivo y mueve la CEe para ver el rendimiento relativo esperado.</p>
+    <div class="calc">
+      <form onsubmit="return false" aria-label="Calculadora de rendimiento relativo">
+        <label>Cultivo
+          <select id="sl-crop">
+            <option value="3.0|12">Arroz</option>
+            <option value="1.7|5.9" selected>Caña de azúcar</option>
+            <option value="1.7|12">Maíz</option>
+            <option value="6.8|16">Sorgo</option>
+            <option value="5.0|20">Soya</option>
+            <option value="7.7|5.2">Algodón</option>
+          </select>
+        </label>
+        <label><span>CEe del suelo: <span id="sl-ece-v">4.0</span> dS m⁻¹</span>
+          <input id="sl-ece" type="range" min="0" max="20" step="0.5" value="4">
+        </label>
+        <div class="rng"><span>0</span><span>10</span><span>20 dS m⁻¹</span></div>
+      </form>
+      <div class="res" aria-live="polite">
+        <p class="eyebrow">Rendimiento relativo</p>
+        <output id="sl-out">87%</output>
+        <div class="bar"><i id="sl-bar"></i></div>
+        <p class="note" id="sl-note"></p>
+      </div>
+    </div>
+    <p class="note">Valores de umbral y pendiente de Maas y Hoffman (1977), recopilados en FAO Riego y Drenaje 29 (Ayers y Westcot, 1985). Son guías generales: la tolerancia cambia con la variedad, la etapa del cultivo, el clima y el manejo del riego.</p>
+  </div>
+
+  <div class="stack">
+    <h2>Cómo leer un análisis de suelo</h2>
+    <p>Rangos de interpretación de la NOM-021-SEMARNAT-2000, la norma mexicana de fertilidad, salinidad y clasificación de suelos.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Parámetro</th><th>Clase</th><th>Rango</th></tr></thead>
+      <tbody>
+        <tr><td class="var" rowspan="5">pH (agua 1:2)</td><td>Fuertemente ácido</td><td class="n">&lt; 5.0</td></tr>
+        <tr><td>Moderadamente ácido</td><td class="n">5.1 – 6.5</td></tr>
+        <tr><td>Neutro</td><td class="n">6.6 – 7.3</td></tr>
+        <tr><td>Medianamente alcalino</td><td class="n">7.4 – 8.5</td></tr>
+        <tr><td>Fuertemente alcalino</td><td class="n">&gt; 8.5</td></tr>
+        <tr><td class="var" rowspan="6">CE del extracto<br><span class="sub">dS m⁻¹</span></td><td>Efectos despreciables de la salinidad</td><td class="n">&lt; 1.0</td></tr>
+        <tr><td>Muy ligeramente salino</td><td class="n">1.1 – 2.0</td></tr>
+        <tr><td>Moderadamente salino</td><td class="n">2.1 – 4.0</td></tr>
+        <tr><td>Suelo salino</td><td class="n">4.1 – 8.0</td></tr>
+        <tr><td>Fuertemente salino</td><td class="n">8.1 – 16.0</td></tr>
+        <tr><td>Muy fuertemente salino</td><td class="n">&gt; 16.0</td></tr>
+        <tr><td class="var" rowspan="5">Materia orgánica<br><span class="sub">% · suelos no volcánicos</span></td><td>Muy baja</td><td class="n">&lt; 0.5</td></tr>
+        <tr><td>Baja</td><td class="n">0.6 – 1.5</td></tr>
+        <tr><td>Media</td><td class="n">1.6 – 3.5</td></tr>
+        <tr><td>Alta</td><td class="n">3.6 – 6.0</td></tr>
+        <tr><td>Muy alta</td><td class="n">&gt; 6.0</td></tr>
+      </tbody>
+    </table></div>
+    <div class="acc">
+      <details><summary>Qué pedir en un análisis para diagnosticar salinidad</summary><div class="body"><ul>
+        <li>CE y pH del extracto de saturación, no solo de una suspensión 1:2.</li>
+        <li>Cationes solubles (Na⁺, Ca²⁺, Mg²⁺, K⁺) para calcular la relación de adsorción de sodio (RAS).</li>
+        <li>Capacidad de intercambio catiónico y sodio intercambiable para obtener el PSI.</li>
+        <li>Calidad del agua de riego: CE, RAS y bicarbonatos.</li>
+        <li>Muestreo por profundidad (0–30 y 30–60 cm): las sales se mueven con el agua.</li>
+      </ul></div></details>
+      <details><summary>Por qué importa la materia orgánica</summary><div class="body"><p>La materia orgánica une las partículas del suelo en agregados estables, retiene agua y nutrientes y alimenta la vida del suelo. Es lo que más aumenta con los abonos verdes y la siembra directa, y lo que más se pierde con la labranza intensiva.</p></div></details>
+    </div>
+  </div>
+
+  <div class="stack">
+    <h2>Del suelo a la planta</h2>
+    <p>Los módulos de Nutrición siguen a cada elemento desde su ciclo en el suelo hasta los transportadores de la raíz.</p>
+    <div class="el-menu">
+      <a href="docs/nutricion/modulo-1-agua.html" style="--c: var(--c-agua)"><b>01</b><span class="el-sym">H₂O</span><span class="el-name">Agua</span></a>
+      <a href="docs/nutricion/modulo-2-carbono.html" style="--c: var(--c-carbono)"><b>02</b><span class="el-sym">C</span><span class="el-name">Carbono</span></a>
+      <a href="docs/nutricion/modulo-3-nitrogeno.html" style="--c: var(--c-nitrogeno)"><b>03</b><span class="el-sym">N</span><span class="el-name">Nitrógeno</span></a>
+      <a href="docs/nutricion/modulo-4-fosforo.html" style="--c: var(--c-fosforo)"><b>04</b><span class="el-sym">P</span><span class="el-name">Fósforo</span></a>
+      <a href="docs/nutricion/modulo-5-potasio.html" style="--c: var(--c-potasio)"><b>05</b><span class="el-sym">K</span><span class="el-name">Potasio</span></a>
+      <a href="docs/nutricion/modulo-6-sodio.html" style="--c: var(--c-sodio)"><b>06</b><span class="el-sym">Na</span><span class="el-name">Sodio</span></a>
+    </div>
+  </div>
+
+  <div class="stack tbx-cat" id="sl-recursos">
+    <h2>Recursos sobre suelos</h2>
+    <p>Mapas, clasificaciones y herramientas que uso y recomiendo. Todos los enlaces abren en otra pestaña.</p>
+    <div class="tbx-grid">
+      <a class="tbx-link" href="https://www.fao.org/soils-portal/es/" target="_blank" rel="noopener"><h3>Portal de Suelos de la FAO</h3><p>Levantamiento, manejo, degradación y restauración de suelos, con mapas y bases de datos.</p><span class="host">fao.org ↗</span></a>
+      <a class="tbx-link" href="https://www.fao.org/global-soil-partnership/gsasmap/es/" target="_blank" rel="noopener"><h3>Mapa mundial de suelos afectados por sales</h3><p>GSASmap de la Alianza Mundial por el Suelo: suelos salinos y sódicos en superficie y subsuelo.</p><span class="host">fao.org ↗</span></a>
+      <a class="tbx-link" href="https://www.fao.org/global-soil-partnership/es/" target="_blank" rel="noopener"><h3>Alianza Mundial por el Suelo</h3><p>Iniciativa de la FAO para el manejo sostenible del suelo: guías, campañas y redes regionales.</p><span class="host">fao.org ↗</span></a>
+      <a class="tbx-link" href="https://soilgrids.org" target="_blank" rel="noopener"><h3>SoilGrids</h3><p>Mapas globales de propiedades del suelo a 250 m: pH, carbono orgánico, textura, CIC y más.</p><span class="host">soilgrids.org ↗</span></a>
+      <a class="tbx-link" href="https://www.isric.org/explore/wrb" target="_blank" rel="noopener"><h3>WRB · Base Referencial Mundial</h3><p>Sistema internacional de clasificación de suelos (Vertisoles, Solonchaks, Solonetz…).</p><span class="host">isric.org ↗</span></a>
+      <a class="tbx-link" href="https://www.inegi.org.mx/temas/edafologia/" target="_blank" rel="noopener"><h3>INEGI · Edafología</h3><p>Cartografía de suelos de México por unidad WRB, para consultar o descargar en SIG.</p><span class="host">inegi.org.mx ↗</span></a>
+      <a class="tbx-link" href="https://platiica.economia.gob.mx/normalizacion/nom-021-semarnat-2000/" target="_blank" rel="noopener"><h3>NOM-021-SEMARNAT-2000</h3><p>Norma mexicana de muestreo, análisis e interpretación de fertilidad, salinidad y clasificación de suelos.</p><span class="host">economia.gob.mx ↗</span></a>
+      <a class="tbx-link" href="https://www.nrcs.usda.gov/resources/education-and-teaching-materials/soil-texture-calculator" target="_blank" rel="noopener"><h3>Calculadora de textura (USDA)</h3><p>Clase textural a partir de los porcentajes de arena, limo y arcilla.</p><span class="host">nrcs.usda.gov ↗</span></a>
+      <a class="tbx-link" href="https://www.fao.org/3/t0234e/t0234e00.htm" target="_blank" rel="noopener"><h3>FAO 29 · Calidad del agua para la agricultura</h3><p>Referencia clásica sobre salinidad, sodicidad y tolerancia de cultivos al agua de riego.</p><span class="host">fao.org ↗</span></a>
+    </div>
+  </div>
+
+  <div class="tile">
+    <p class="eyebrow">Servicios</p>
+    <h3>Diagnóstico y manejo de suelos</h3>
+    <p>Interpretación de análisis, manejo de suelos salinos y planes de transición a rotación con abonos verdes y siembra directa.</p>
+    <a class="more" href="index.html#contacto">Solicitar información →</a>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Dr. Juan Patishtan</span></div>
+</footer>
+
+<script>
+(function () {
+  var crop = document.getElementById("sl-crop"), ece = document.getElementById("sl-ece");
+  var out = document.getElementById("sl-out"), bar = document.getElementById("sl-bar"), v = document.getElementById("sl-ece-v"), note = document.getElementById("sl-note");
+  function upd() {
+    var p = crop.value.split("|"), a = parseFloat(p[0]), b = parseFloat(p[1]), x = parseFloat(ece.value);
+    var y = Math.max(0, Math.min(100, 100 - b * Math.max(0, x - a)));
+    v.textContent = x.toFixed(1);
+    out.textContent = Math.round(y) + "%";
+    bar.style.width = y + "%";
+    var name = crop.options[crop.selectedIndex].text;
+    note.textContent = x <= a ? name + " no pierde rendimiento por debajo de " + a.toFixed(1) + " dS m⁻¹." : "Por encima de " + a.toFixed(1) + " dS m⁻¹, " + name.toLowerCase() + " pierde " + b + "% de rendimiento por cada dS m⁻¹ adicional.";
+  }
+  crop.addEventListener("change", upd); ece.addEventListener("input", upd); upd();
+})();
+</script>
+</body>
+</html>
