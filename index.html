@@ -321,17 +321,6 @@ a.crop-card .state { color: var(--accent); }
 .facts dd b { font-family: var(--display); font-size: 1.25rem; color: var(--c); font-weight: 700; }
 
 /* services */
-.tbx-jump { display: flex; flex-wrap: wrap; gap: 8px; }
-.tbx-jump button { font-family: var(--display); font-size: .9rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
-.tbx-jump button:hover { background: var(--soft); }
-.tbx-cat { margin-top: 40px; scroll-margin-top: 90px; }
-.tbx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.tbx-link { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px; align-content: start; text-decoration: none; color: var(--ink); }
-.tbx-link:hover { border-color: var(--accent); }
-.tbx-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tbx-link p { color: var(--muted); font-size: .95rem; }
-.tbx-link .host { font-family: var(--mono); font-size: .75rem; color: var(--accent); overflow-wrap: anywhere; }
-@media (max-width: 760px) { .tbx-grid { grid-template-columns: minmax(0, 1fr); } }
 .svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 
 /* contact */
@@ -377,7 +366,7 @@ footer .wrap { padding-block: 24px; display: flex; justify-content: space-betwee
       <a href="#cultivos">Cultivos</a>
       <a href="#docencia">Docencia</a>
       <a href="#servicios">Servicios</a>
-      <a href="#toolbox">Toolbox</a>
+      <a href="toolbox.html">Toolbox</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -1108,82 +1097,6 @@ footer .wrap { padding-block: 24px; display: flex; justify-content: space-betwee
     <div class="btns"><a class="btn primary" href="#contacto">Solicitar información</a></div>
   </section>
 
-  <!-- TOOLBOX: para agregar un enlace, copia un <a class="tbx-link"> dentro de la categoría -->
-  <section class="view" id="v-toolbox" hidden>
-    <div class="stack">
-      <p class="eyebrow">Toolbox</p>
-      <h1>Recursos y herramientas</h1>
-      <p class="lead">Bases de datos y herramientas que uso en genómica, fisiología y biología molecular de plantas, agrupadas por tema. Todos los enlaces abren en otra pestaña.</p>
-      <div class="tbx-jump"><button type="button" data-jump="tb-arroz">Arroz: genómica y mejoramiento</button><button type="button" data-jump="tb-genomas">Genomas y bases de datos generales</button><button type="button" data-jump="tb-expresion">Expresión, localización e interacciones</button><button type="button" data-jump="tb-proteinas">Proteínas y estructura</button><button type="button" data-jump="tb-rutas">Rutas metabólicas y ontologías</button><button type="button" data-jump="tb-lab">Herramientas de laboratorio</button><button type="button" data-jump="tb-comunidad">Comunidad y laboratorios</button></div>
-    </div>
-    <div class="stack tbx-cat" id="tb-arroz">
-      <h2>Arroz: genómica y mejoramiento</h2>
-      <div class="tbx-grid">
-        <a class="tbx-link" href="https://rapdb.dna.affrc.go.jp/" target="_blank" rel="noopener"><h3>RAP-DB</h3><p>Anotación de referencia del genoma de arroz (Nipponbare, IRGSP-1.0): genes, transcritos e identificadores Os.</p><span class="host">rapdb.dna.affrc.go.jp ↗</span></a>
-        <a class="tbx-link" href="https://oryza.gramene.org/" target="_blank" rel="noopener"><h3>Gramene Oryza</h3><p>Genómica comparada de las especies de Oryza: genes, variación, sintenia y ortólogos.</p><span class="host">oryza.gramene.org ↗</span></a>
-        <a class="tbx-link" href="https://archive.gramene.org/qtl/" target="_blank" rel="noopener"><h3>Gramene QTL (archivo)</h3><p>Archivo de QTL de arroz y otros cereales, ligados a rasgos y marcadores.</p><span class="host">archive.gramene.org ↗</span></a>
-        <a class="tbx-link" href="https://www.mbkbase.org/rice/genotype" target="_blank" rel="noopener"><h3>MBKbase-rice</h3><p>Base para mejoramiento molecular: genotipos, variantes y fenotipos de germoplasma de arroz.</p><span class="host">mbkbase.org ↗</span></a>
-        <a class="tbx-link" href="https://ngdc.cncb.ac.cn/ic4r/search" target="_blank" rel="noopener"><h3>IC4R</h3><p>Information Commons for Rice: expresión, variación y anotación integradas por gen.</p><span class="host">ngdc.cncb.ac.cn ↗</span></a>
-        <a class="tbx-link" href="https://bis.zju.edu.cn/ricenetdb/" target="_blank" rel="noopener"><h3>RiceNetDB</h3><p>Redes de regulación e interacción génica y proteica en arroz.</p><span class="host">bis.zju.edu.cn ↗</span></a>
-        <a class="tbx-link" href="https://riceome.hzau.edu.cn/" target="_blank" rel="noopener"><h3>Riceome</h3><p>Recursos ómicos de arroz de la Universidad Agrícola de Huazhong.</p><span class="host">riceome.hzau.edu.cn ↗</span></a>
-      </div>
-    </div>
-    <div class="stack tbx-cat" id="tb-genomas">
-      <h2>Genomas y bases de datos generales</h2>
-      <div class="tbx-grid">
-        <a class="tbx-link" href="https://phytozome.jgi.doe.gov/phytomine/" target="_blank" rel="noopener"><h3>Phytozome · PhytoMine</h3><p>Consultas masivas de genes, secuencias y familias en los genomas vegetales del JGI.</p><span class="host">phytozome.jgi.doe.gov ↗</span></a>
-        <a class="tbx-link" href="https://genomevolution.org/coge/" target="_blank" rel="noopener"><h3>CoGe</h3><p>Genómica comparada: sintenia, alineamientos y evolución de genomas.</p><span class="host">genomevolution.org ↗</span></a>
-        <a class="tbx-link" href="https://www.ncbi.nlm.nih.gov/gene/" target="_blank" rel="noopener"><h3>NCBI Gene</h3><p>Ficha de cada gen: secuencias, ubicación, función y literatura.</p><span class="host">ncbi.nlm.nih.gov ↗</span></a>
-        <a class="tbx-link" href="https://www.ebi.ac.uk/" target="_blank" rel="noopener"><h3>EMBL-EBI</h3><p>Portal europeo de bases de datos y herramientas bioinformáticas (BLAST, alineamientos, ENA).</p><span class="host">ebi.ac.uk ↗</span></a>
-        <a class="tbx-link" href="https://bis.zju.edu.cn/" target="_blank" rel="noopener"><h3>BIS · Universidad de Zhejiang</h3><p>Portal de bases de datos bioinformáticas de la Universidad de Zhejiang.</p><span class="host">bis.zju.edu.cn ↗</span></a>
-        <a class="tbx-link" href="https://seedgenes.org/" target="_blank" rel="noopener"><h3>SeedGenes</h3><p>Genes esenciales para el desarrollo de la semilla en Arabidopsis y sus mutantes.</p><span class="host">seedgenes.org ↗</span></a>
-        <a class="tbx-link" href="https://drnelson.uthsc.edu/" target="_blank" rel="noopener"><h3>Citocromo P450 (D. Nelson)</h3><p>Nomenclatura, secuencias y familias de citocromos P450.</p><span class="host">drnelson.uthsc.edu ↗</span></a>
-      </div>
-    </div>
-    <div class="stack tbx-cat" id="tb-expresion">
-      <h2>Expresión, localización e interacciones</h2>
-      <div class="tbx-grid">
-        <a class="tbx-link" href="https://bar.utoronto.ca/" target="_blank" rel="noopener"><h3>BAR</h3><p>Bio-Analytic Resource: navegadores eFP de expresión, interacciones y genómica de plantas.</p><span class="host">bar.utoronto.ca ↗</span></a>
-        <a class="tbx-link" href="https://bar.utoronto.ca/cell_efp/cgi-bin/cell_efp.cgi" target="_blank" rel="noopener"><h3>Cell eFP</h3><p>Mapa pictográfico de la localización subcelular de una proteína.</p><span class="host">bar.utoronto.ca ↗</span></a>
-        <a class="tbx-link" href="https://suba.live/" target="_blank" rel="noopener"><h3>SUBA</h3><p>Localización subcelular de proteínas de Arabidopsis, experimental y predicha.</p><span class="host">suba.live ↗</span></a>
-        <a class="tbx-link" href="https://croppal.org/" target="_blank" rel="noopener"><h3>CropPAL</h3><p>Localización subcelular de proteínas en cultivos (arroz, trigo, maíz, sorgo y otros).</p><span class="host">croppal.org ↗</span></a>
-        <a class="tbx-link" href="https://genevisible.com/" target="_blank" rel="noopener"><h3>Genevisible</h3><p>Tejidos y condiciones donde un gen se expresa más, a partir de datos públicos.</p><span class="host">genevisible.com ↗</span></a>
-      </div>
-    </div>
-    <div class="stack tbx-cat" id="tb-proteinas">
-      <h2>Proteínas y estructura</h2>
-      <div class="tbx-grid">
-        <a class="tbx-link" href="https://www.uniprot.org/" target="_blank" rel="noopener"><h3>UniProt</h3><p>Secuencias y función de proteínas, revisadas y anotadas.</p><span class="host">uniprot.org ↗</span></a>
-        <a class="tbx-link" href="https://www.ebi.ac.uk/interpro/search/text/" target="_blank" rel="noopener"><h3>InterPro</h3><p>Dominios, familias y sitios funcionales de proteínas.</p><span class="host">ebi.ac.uk ↗</span></a>
-        <a class="tbx-link" href="https://www.rcsb.org/" target="_blank" rel="noopener"><h3>RCSB PDB</h3><p>Estructuras tridimensionales de proteínas y ácidos nucleicos.</p><span class="host">rcsb.org ↗</span></a>
-      </div>
-    </div>
-    <div class="stack tbx-cat" id="tb-rutas">
-      <h2>Rutas metabólicas y ontologías</h2>
-      <div class="tbx-grid">
-        <a class="tbx-link" href="https://plantreactome.gramene.org/index.php?lang=en" target="_blank" rel="noopener"><h3>Plant Reactome</h3><p>Rutas metabólicas y de señalización de plantas, con arroz como referencia.</p><span class="host">plantreactome.gramene.org ↗</span></a>
-        <a class="tbx-link" href="https://reactome.org/" target="_blank" rel="noopener"><h3>Reactome</h3><p>Base de datos de rutas y reacciones biológicas curadas.</p><span class="host">reactome.org ↗</span></a>
-        <a class="tbx-link" href="https://www.plabipd.de/mapman_main.html" target="_blank" rel="noopener"><h3>MapMan</h3><p>Visualiza datos ómicos sobre rutas y procesos de la planta.</p><span class="host">plabipd.de ↗</span></a>
-        <a class="tbx-link" href="https://amigo.geneontology.org/amigo/landing" target="_blank" rel="noopener"><h3>AmiGO</h3><p>Buscador de la Gene Ontology: términos y anotaciones funcionales.</p><span class="host">amigo.geneontology.org ↗</span></a>
-      </div>
-    </div>
-    <div class="stack tbx-cat" id="tb-lab">
-      <h2>Herramientas de laboratorio</h2>
-      <div class="tbx-grid">
-        <a class="tbx-link" href="https://www.ncbi.nlm.nih.gov/tools/primer-blast/" target="_blank" rel="noopener"><h3>Primer-BLAST</h3><p>Diseña iniciadores para PCR y verifica su especificidad.</p><span class="host">ncbi.nlm.nih.gov ↗</span></a>
-        <a class="tbx-link" href="http://ugene.net/" target="_blank" rel="noopener"><h3>UGENE</h3><p>Programa libre de escritorio para análisis de secuencias, alineamientos y clonación.</p><span class="host">ugene.net ↗</span></a>
-        <a class="tbx-link" href="https://www.lenntech.com/calculators/molecular/molecular-weight-calculator.htm" target="_blank" rel="noopener"><h3>Calculadora de peso molecular</h3><p>Peso molecular a partir de una fórmula química, para preparar soluciones.</p><span class="host">lenntech.com ↗</span></a>
-      </div>
-    </div>
-    <div class="stack tbx-cat" id="tb-comunidad">
-      <h2>Comunidad y laboratorios</h2>
-      <div class="tbx-grid">
-        <a class="tbx-link" href="https://community.plantae.org/" target="_blank" rel="noopener"><h3>Plantae</h3><p>Comunidad de ciencia vegetal: noticias, empleos, recursos docentes y foros.</p><span class="host">community.plantae.org ↗</span></a>
-        <a class="tbx-link" href="https://sheenlab.mgh.harvard.edu/main_page.html" target="_blank" rel="noopener"><h3>Sheen Lab (MGH · Harvard)</h3><p>Señalización en plantas y protocolos de expresión transitoria en protoplastos.</p><span class="host">sheenlab.mgh.harvard.edu ↗</span></a>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTACTO -->
   <section class="view" id="v-contacto" hidden>
     <div class="stack">
@@ -1218,7 +1131,7 @@ footer .wrap { padding-block: 24px; display: flex; justify-content: space-betwee
 
 <script>
 (function () {
-  var views = ["inicio", "trayectoria", "investigacion", "nutricion", "cultivos", "cana-de-azucar", "docencia", "servicios", "toolbox", "contacto"];
+  var views = ["inicio", "trayectoria", "investigacion", "nutricion", "cultivos", "cana-de-azucar", "docencia", "servicios", "contacto"];
   function show() {
     var h = (location.hash || "").slice(1), sub = "";
     if (h.indexOf("/") > 0) { sub = h.slice(h.indexOf("/") + 1); h = h.slice(0, h.indexOf("/")); }

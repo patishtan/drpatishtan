@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Toolbox del Dr. Juan Patishtan: bases de datos y herramientas de genómica, expresión, proteínas, rutas metabólicas y biología molecular de plantas, con énfasis en arroz.">
+<title>Toolbox · Recursos y herramientas · Dr. Juan Patishtan</title>
+<link rel="canonical" href="https://patishtan.github.io/drpatishtan/toolbox.html">
+<meta name="author" content="Juan Patishtan Pérez">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toolbox · Dr. Juan Patishtan">
+<meta property="og:description" content="Bases de datos y herramientas de genómica y biología molecular de plantas, agrupadas por tema.">
+<meta property="og:url" content="https://patishtan.github.io/drpatishtan/toolbox.html">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column with a sticky top nav; views routed on the hash. Palette: Midnight Luxe, Soft Ivory, verde pino, café, Oceanic Luxe, Warm Clay, salvia, arena, gris cálido. */
+:root {
+  --bg: #F4EFE6;
+  --surface: #FBF8F2;
+  --ink: #0F1B2E;
+  --muted: #4A4A46;
+  --line: #E0D4C2;
+  --accent: #A9553A;
+  --accent-fill: #C56F4E;
+  --accent-ink: #0F1B2E;
+  --soft: #EBE2D4;
+  --ph: #9a5b00;
+  --h1: #0F1B2E;
+  --h2: #1E3A2E;
+  --h3: #6B4A2E;
+  --th-bg: #2D415A;
+  --th-ink: #F4EFE6;
+  --sage: #6B7F67;
+  --sand: #D5C4AE;
+  /* cycle colours, kept from the Wix page */
+  --c-agua: #0277b6;
+  --c-carbono: #3f4a56;
+  --c-nitrogeno: #6d3fd1;
+  --c-fosforo: #c24e0c;
+  --c-potasio: #15843d;
+  --c-sodio: #8a5a2b;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1B2E; --surface: #16243A; --ink: #F4EFE6; --muted: #BDB6AA; --line: #2D415A; --accent: #E39373; --accent-fill: #C56F4E; --accent-ink: #0F1B2E; --soft: #1C2C44; --ph: #f0b659; --h1: #F4EFE6; --h2: #A9BCA4; --h3: #D5C4AE; --th-bg: #2D415A; --th-ink: #F4EFE6; --sage: #A9BCA4; --sand: #D5C4AE;
+    --c-agua: #4bb3ec; --c-carbono: #a7b4c2; --c-nitrogeno: #a98af0; --c-fosforo: #f08a4b; --c-potasio: #52c47b; --c-sodio: #d9a066;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1B2E; --surface: #16243A; --ink: #F4EFE6; --muted: #BDB6AA; --line: #2D415A; --accent: #E39373; --accent-fill: #C56F4E; --accent-ink: #0F1B2E; --soft: #1C2C44; --ph: #f0b659; --h1: #F4EFE6; --h2: #A9BCA4; --h3: #D5C4AE; --th-bg: #2D415A; --th-ink: #F4EFE6; --sage: #A9BCA4; --sand: #D5C4AE;
+  --c-agua: #4bb3ec; --c-carbono: #a7b4c2; --c-nitrogeno: #a98af0; --c-fosforo: #f08a4b; --c-potasio: #52c47b; --c-sodio: #d9a066;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; color: var(--h1); }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.1rem); font-weight: 700; color: var(--h2); }
+h3 { font-size: 1.2rem; font-weight: 500; color: var(--h3); }
+p { margin: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ph { color: var(--ph); border-bottom: 1px dashed currentColor; }
+
+/* header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+nav.main { display: flex; gap: 4px; flex-wrap: wrap; }
+nav.main a { font-family: var(--display); font-weight: 500; font-size: .95rem; text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 6px; }
+nav.main a:hover { color: var(--ink); background: var(--soft); }
+nav.main a[aria-current="page"] { color: var(--accent-ink); background: var(--accent-fill); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { padding-block: 40px 64px; }
+section.view { display: grid; gap: 48px; }
+.stack { display: grid; gap: 16px; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+
+/* home hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.hero .stack > * { min-width: 0; }
+.portrait { margin: 0; width: 100%; max-width: 320px; justify-self: center; display: grid; gap: 10px; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: var(--soft); }
+.portrait figcaption { display: flex; justify-content: center; gap: 6px; }
+.portrait figcaption span { font-family: var(--display); font-weight: 700; font-size: .8rem; color: var(--surface); background: var(--c); border-radius: 999px; min-width: 2.2rem; text-align: center; padding: 3px 8px; }
+.ring { width: 100%; max-width: 340px; justify-self: center; }
+.ring text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.ring .orbit { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+@media (prefers-reduced-motion: no-preference) {
+  .ring .spin { transform-origin: 170px 170px; animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; font-family: var(--display); font-weight: 500; text-decoration: none; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); background: transparent; cursor: pointer; font-size: 1rem; }
+.btn.primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+.btn:hover { filter: brightness(1.08); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+.tile p { color: var(--muted); font-size: .98rem; }
+.tile a.more { font-family: var(--display); font-size: .95rem; text-decoration: none; }
+.news { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.news li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.news time { font-family: var(--mono); font-size: .85rem; color: var(--muted); padding-top: 3px; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+
+/* research */
+.lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.line { border-top: 3px solid var(--k, var(--accent)); padding-top: 14px; display: grid; gap: 8px; }
+.line p { color: var(--muted); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-family: var(--mono); font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); }
+.pubs li { padding-block: 14px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.pubs .cite { font-size: 1rem; }
+.pubs .meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* approach: gene-to-field sequence */
+.approach { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: paso; }
+.approach li { counter-increment: paso; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 4px; align-content: start; }
+.approach li::before { content: counter(paso); font-family: var(--mono); font-size: .75rem; color: var(--accent); }
+.approach b { font-family: var(--display); font-weight: 500; font-size: 1.02rem; }
+.approach span { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.crops { display: flex; flex-wrap: wrap; gap: 8px; }
+.crops span { font-family: var(--display); font-size: .95rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+@media (max-width: 760px) { .approach { grid-template-columns: minmax(0, 1fr); } }
+
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gallery figure, .plot { margin: 0; display: grid; gap: 8px; align-content: start; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: var(--soft); }
+.band { margin: 0; display: grid; gap: 8px; }
+.band img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 12px; background: var(--soft); }
+.band.tall img { aspect-ratio: 5 / 2; object-position: center 35%; }
+figcaption.cap { font-size: .9rem; color: var(--muted); line-height: 1.45; }
+.plot .frame { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.plot .frame img { display: block; width: 100%; min-width: 560px; height: auto; }
+@media (max-width: 760px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+
+/* trayectoria */
+.cv { display: grid; gap: 40px; }
+.cv-group { display: grid; gap: 4px; }
+.cv-item { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 20px; padding-block: 16px; border-top: 1px solid var(--line); }
+.cv-item .when { font-family: var(--mono); font-size: .85rem; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.cv-item .what { display: grid; gap: 4px; min-width: 0; }
+.cv-item .where { color: var(--muted); }
+.cv-item .thesis { font-style: italic; }
+.badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 500; font-size: .9rem; padding: 6px 12px; border-radius: 999px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+.badge b { color: var(--accent); font-weight: 700; }
+@media (max-width: 760px) { .cv-item { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* cultivos */
+.crop-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.crop-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px; align-content: start; text-decoration: none; color: var(--ink); }
+a.crop-card:hover { border-color: var(--accent); }
+.crop-card .sci { font-style: italic; color: var(--muted); font-size: .95rem; }
+.crop-card .state { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+a.crop-card .state { color: var(--accent); }
+.el-card { --c: var(--accent); border-top: 4px solid var(--c); }
+.el-card .el-sym { font-family: var(--display); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--c); }
+.el-card p { margin: 0; color: var(--muted); font-size: .98rem; }
+.el-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.el-links a { text-align: center; white-space: nowrap; font-family: var(--mono); font-size: .74rem; text-decoration: none; padding: 9px 4px; border-radius: 6px; border: 1px solid var(--c); color: var(--ink); }
+.el-links a.pri { background: var(--c); color: #fff; }
+.el-links a:hover { filter: brightness(1.08); }
+/* Nutrición: submenú ordenado de módulos */
+.el-menu { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.el-menu a { --c: var(--accent); display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; text-align: center; }
+.el-menu a b { font-family: var(--mono); font-weight: 500; font-size: .7rem; color: var(--muted); }
+.el-menu .el-sym { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: var(--c); }
+.el-menu .el-name { font-family: var(--display); font-size: .9rem; }
+.el-menu a:hover { border-color: var(--c); }
+.el-menu a[aria-current="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.el-menu a[aria-current="true"] .el-sym, .el-menu a[aria-current="true"] b { color: #fff; }
+.el-unit { border-left: 4px solid var(--c); }
+.el-unit .unit-n { color: var(--c); }
+.el-unit .unit-t .el-sym { color: var(--c); }
+.el-hook { margin: 0; color: var(--muted); }
+.tools.tools-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+@media (max-width: 760px) { .el-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tools.tools-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.crumbs { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.crumbs a { color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.stats div { border-top: 2px solid var(--accent); padding-top: 10px; display: grid; gap: 2px; }
+.stats dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stats dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.stats dd small { font-family: var(--body); font-weight: 400; font-size: .85rem; color: var(--muted); display: block; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.tbl table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: .95rem; }
+.tbl th, .tbl td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-family: var(--display); font-weight: 500; font-size: .85rem; color: var(--th-ink); background: var(--th-bg); }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: .9rem; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl .var { font-family: var(--display); font-weight: 500; white-space: nowrap; }
+.tbl .sub { color: var(--muted); font-size: .85rem; }
+.note { font-size: .9rem; color: var(--muted); }
+.acc { display: grid; gap: 8px; }
+.acc details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.acc summary { cursor: pointer; padding: 14px 16px; font-family: var(--display); font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
+.acc details[open] summary::after { content: "–"; }
+.acc .body { padding: 0 16px 16px; display: grid; gap: 10px; }
+.acc .body ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.doclinks { display: flex; gap: 10px; flex-wrap: wrap; }
+.deck { display: grid; gap: 12px; }
+.course-head { display: grid; gap: 12px; }
+.course-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.course-meta div { display: grid; gap: 2px; }
+.course-meta dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.course-meta dd { margin: 0; font-family: var(--display); font-weight: 500; color: var(--ink); }
+.units-title { margin-top: 8px; }
+.units { display: grid; gap: 12px; }
+.unit { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.unit > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 16px; padding: 18px 22px; }
+.unit > summary::-webkit-details-marker { display: none; }
+.unit > summary::after { content: "+"; font-family: var(--mono); color: var(--accent); grid-column: 4; }
+.unit[open] > summary::after { content: "–"; }
+.unit[open] > summary { border-bottom: 1px solid var(--line); }
+.unit-n { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.unit-t { font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--h3); }
+.unit-has { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.unit.soon { display: flex; gap: 16px; align-items: baseline; padding: 16px 22px; border-style: dashed; background: transparent; }
+.unit.soon .unit-t { color: var(--muted); font-weight: 500; font-size: 1.05rem; }
+.unit-body { padding: 20px 22px 22px; display: grid; gap: 18px; }
+.unit h4 { font-family: var(--display); font-weight: 500; font-size: 1rem; margin: 0 0 8px; color: var(--h2); }
+.unit-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.subtopics { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.subtopics li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+.subtopics span { font-family: var(--mono); font-size: .85rem; color: var(--accent); }
+.viewer { display: grid; gap: 12px; }
+@media (hover: none) { .viewer .hint { display: none; } }
+.syllabus { border-top: 1px solid var(--line); padding-top: 10px; }
+.syllabus > summary { cursor: pointer; font-family: var(--display); font-size: .95rem; color: var(--muted); list-style: none; }
+.syllabus > summary::-webkit-details-marker { display: none; }
+.syllabus > summary::before { content: "+ "; font-family: var(--mono); color: var(--accent); }
+.syllabus[open] > summary::before { content: "− "; }
+.syllabus[open] > summary { margin-bottom: 12px; }
+.tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.tool { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; text-align: center; text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
+.tool svg { color: var(--h1); margin-bottom: 4px; }
+.tool span { font-family: var(--display); font-size: .95rem; line-height: 1.2; }
+.tool small { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+.tool:hover { border-color: var(--accent); }
+.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool[aria-pressed="true"] { background: var(--h1); border-color: var(--h1); color: var(--bg); }
+.tool[aria-pressed="true"] svg, .tool[aria-pressed="true"] small { color: var(--bg); }
+@media (max-width: 760px) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tool { padding: 12px 4px 10px; } .tool span { font-size: .8rem; } .tool small { font-size: .62rem; } }
+.seg button b { font-family: var(--mono); font-weight: 500; margin-right: 4px; }
+.eval { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.step { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; background: var(--bg); }
+.step h4 { margin: 0; }
+.step-n { font-family: var(--mono); font-size: .8rem; width: 1.7rem; height: 1.7rem; border-radius: 999px; display: grid; place-items: center; background: var(--h1); color: var(--bg); }
+.step .btn { justify-self: start; }
+.step .btn[aria-disabled="true"] { opacity: .7; }
+@media (max-width: 760px) { .eval { grid-template-columns: minmax(0, 1fr); } }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font-family: var(--display); font-size: .95rem; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--h1); border-color: var(--h1); color: var(--bg); }
+.viewer .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0F1B2E; }
+.viewer.is-pdf .frame { aspect-ratio: auto; height: min(80vh, 900px); background: #fff; }
+.viewer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.viewer .frame:fullscreen { border: 0; border-radius: 0; }
+.viewer .hint { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.viewer.is-pdf .hint { display: none; }
+@media (max-width: 760px) { .unit-cols { grid-template-columns: minmax(0, 1fr); } .unit > summary { grid-template-columns: minmax(0, 1fr) auto; } .unit > summary::after { grid-column: 2; grid-row: 1; } .unit-has { grid-column: 1; } .viewer.is-pdf .frame { height: 70vh; } }
+.deck .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.deck iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.deck .frame:fullscreen { border-radius: 0; border: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-family: var(--mono); font-size: .78rem; padding: 3px 8px; border-radius: 4px; background: var(--soft); }
+.chips span.iv { outline: 1px solid var(--accent); }
+.dark-fig { margin: 0; display: grid; gap: 8px; }
+.dark-fig img { display: block; width: 100%; height: auto; border-radius: 10px; background: #ffffff; border: 1px solid var(--line); }
+@media (max-width: 760px) { .crop-cards { grid-template-columns: minmax(0, 1fr); } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.steps-v { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; gap: 0; }
+.steps-v li { counter-increment: st; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 12px; padding-block: 12px; border-top: 1px solid var(--line); }
+.steps-v li::before { content: counter(st); font-family: var(--mono); font-size: .85rem; color: var(--accent-ink); background: var(--accent-fill); border-radius: 999px; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; }
+.steps-v b { font-family: var(--display); font-weight: 500; }
+
+/* teaching: cycles explorer */
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.jump { margin-top: 4px; }
+#agroecologia, #cursos, #presentaciones { scroll-margin-top: 80px; }
+.course .code { font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+.explorer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--muted); padding: 14px 10px 12px; cursor: pointer; display: grid; justify-items: center; gap: 2px; border-bottom: 3px solid transparent; font-family: var(--display); font-size: .95rem; }
+.tabs button .sym { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: var(--c); line-height: 1; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--c); background: var(--soft); }
+.tabs button:hover { color: var(--ink); }
+.panel { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; }
+.panel h3 { color: var(--c); font-weight: 700; font-size: 1.4rem; }
+.panel .body { display: grid; gap: 12px; min-width: 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.steps span { font-family: var(--mono); font-size: .8rem; padding: 3px 9px; border: 1px solid var(--c); color: var(--c); border-radius: 4px; }
+.steps i { color: var(--muted); font-style: normal; font-size: .8rem; }
+.facts { display: grid; gap: 10px; align-content: start; border-left: 1px solid var(--line); padding-left: 20px; }
+.facts dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0 0 6px; font-size: .98rem; }
+.facts dd b { font-family: var(--display); font-size: 1.25rem; color: var(--c); font-weight: 700; }
+
+/* services */
+.tbx-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.tbx-jump button { font-family: var(--display); font-size: .9rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.tbx-jump button:hover { background: var(--soft); }
+.tbx-cat { margin-top: 40px; scroll-margin-top: 90px; }
+.tbx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tbx-link { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 6px; align-content: start; text-decoration: none; color: var(--ink); }
+.tbx-link:hover { border-color: var(--accent); }
+.tbx-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbx-link p { color: var(--muted); font-size: .95rem; }
+.tbx-link .host { font-family: var(--mono); font-size: .75rem; color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .tbx-grid { grid-template-columns: minmax(0, 1fr); } }
+.svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+.card-info { display: grid; gap: 14px; }
+.card-info .row { display: grid; gap: 2px; }
+.copy { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.copy code { font-family: var(--mono); font-size: .95rem; background: var(--soft); padding: 4px 8px; border-radius: 4px; user-select: all; }
+.copy button { font-family: var(--display); font-size: .85rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 14px; }
+label { font-family: var(--display); font-size: .9rem; font-weight: 500; display: grid; gap: 6px; }
+input, textarea, select { font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: 100%; }
+textarea { min-height: 120px; resize: vertical; }
+.status { font-family: var(--mono); font-size: .85rem; color: var(--accent); min-height: 1.3em; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .hero, .contact { grid-template-columns: minmax(0, 1fr); }
+  .ring, .portrait { max-width: 240px; order: -1; }
+  .grid3, .courses, .svc, .lines { grid-template-columns: minmax(0, 1fr); }
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .facts { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+  .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .tabs button { flex: 1 1 20%; padding-inline: 4px; font-size: .78rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html#inicio">
+      <img src="img/logo.svg" width="34" height="34" alt="" style="display:block">
+      Dr. Juan Patishtan
+    </a>
+    <nav class="main" aria-label="Secciones">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#trayectoria">Trayectoria</a>
+      <a href="index.html#investigacion">Investigación</a>
+      <a href="index.html#nutricion">Nutrición</a>
+      <a href="index.html#cultivos">Cultivos</a>
+      <a href="index.html#docencia">Docencia</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="toolbox.html" aria-current="page">Toolbox</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- Para agregar un enlace, copia un <a class="tbx-link"> dentro de la categoría -->
+<section class="view" id="toolbox">
+  <div class="stack">
+    <p class="eyebrow">Toolbox</p>
+    <h1>Recursos y herramientas</h1>
+    <p class="lead">Bases de datos y herramientas que uso en genómica, fisiología y biología molecular de plantas, agrupadas por tema. Todos los enlaces abren en otra pestaña.</p>
+    <div class="tbx-jump"><button type="button" data-jump="tb-arroz">Arroz: genómica y mejoramiento</button><button type="button" data-jump="tb-genomas">Genomas y bases de datos generales</button><button type="button" data-jump="tb-expresion">Expresión, localización e interacciones</button><button type="button" data-jump="tb-proteinas">Proteínas y estructura</button><button type="button" data-jump="tb-rutas">Rutas metabólicas y ontologías</button><button type="button" data-jump="tb-lab">Herramientas de laboratorio</button><button type="button" data-jump="tb-comunidad">Comunidad y laboratorios</button></div>
+  </div>
+  <div class="stack tbx-cat" id="tb-arroz">
+    <h2>Arroz: genómica y mejoramiento</h2>
+    <div class="tbx-grid">
+      <a class="tbx-link" href="https://rapdb.dna.affrc.go.jp/" target="_blank" rel="noopener"><h3>RAP-DB</h3><p>Anotación de referencia del genoma de arroz (Nipponbare, IRGSP-1.0): genes, transcritos e identificadores Os.</p><span class="host">rapdb.dna.affrc.go.jp ↗</span></a>
+      <a class="tbx-link" href="https://oryza.gramene.org/" target="_blank" rel="noopener"><h3>Gramene Oryza</h3><p>Genómica comparada de las especies de Oryza: genes, variación, sintenia y ortólogos.</p><span class="host">oryza.gramene.org ↗</span></a>
+      <a class="tbx-link" href="https://archive.gramene.org/qtl/" target="_blank" rel="noopener"><h3>Gramene QTL (archivo)</h3><p>Archivo de QTL de arroz y otros cereales, ligados a rasgos y marcadores.</p><span class="host">archive.gramene.org ↗</span></a>
+      <a class="tbx-link" href="https://www.mbkbase.org/rice/genotype" target="_blank" rel="noopener"><h3>MBKbase-rice</h3><p>Base para mejoramiento molecular: genotipos, variantes y fenotipos de germoplasma de arroz.</p><span class="host">mbkbase.org ↗</span></a>
+      <a class="tbx-link" href="https://ngdc.cncb.ac.cn/ic4r/search" target="_blank" rel="noopener"><h3>IC4R</h3><p>Information Commons for Rice: expresión, variación y anotación integradas por gen.</p><span class="host">ngdc.cncb.ac.cn ↗</span></a>
+      <a class="tbx-link" href="https://bis.zju.edu.cn/ricenetdb/" target="_blank" rel="noopener"><h3>RiceNetDB</h3><p>Redes de regulación e interacción génica y proteica en arroz.</p><span class="host">bis.zju.edu.cn ↗</span></a>
+      <a class="tbx-link" href="https://riceome.hzau.edu.cn/" target="_blank" rel="noopener"><h3>Riceome</h3><p>Recursos ómicos de arroz de la Universidad Agrícola de Huazhong.</p><span class="host">riceome.hzau.edu.cn ↗</span></a>
+    </div>
+  </div>
+  <div class="stack tbx-cat" id="tb-genomas">
+    <h2>Genomas y bases de datos generales</h2>
+    <div class="tbx-grid">
+      <a class="tbx-link" href="https://phytozome.jgi.doe.gov/phytomine/" target="_blank" rel="noopener"><h3>Phytozome · PhytoMine</h3><p>Consultas masivas de genes, secuencias y familias en los genomas vegetales del JGI.</p><span class="host">phytozome.jgi.doe.gov ↗</span></a>
+      <a class="tbx-link" href="https://genomevolution.org/coge/" target="_blank" rel="noopener"><h3>CoGe</h3><p>Genómica comparada: sintenia, alineamientos y evolución de genomas.</p><span class="host">genomevolution.org ↗</span></a>
+      <a class="tbx-link" href="https://www.ncbi.nlm.nih.gov/gene/" target="_blank" rel="noopener"><h3>NCBI Gene</h3><p>Ficha de cada gen: secuencias, ubicación, función y literatura.</p><span class="host">ncbi.nlm.nih.gov ↗</span></a>
+      <a class="tbx-link" href="https://www.ebi.ac.uk/" target="_blank" rel="noopener"><h3>EMBL-EBI</h3><p>Portal europeo de bases de datos y herramientas bioinformáticas (BLAST, alineamientos, ENA).</p><span class="host">ebi.ac.uk ↗</span></a>
+      <a class="tbx-link" href="https://bis.zju.edu.cn/" target="_blank" rel="noopener"><h3>BIS · Universidad de Zhejiang</h3><p>Portal de bases de datos bioinformáticas de la Universidad de Zhejiang.</p><span class="host">bis.zju.edu.cn ↗</span></a>
+      <a class="tbx-link" href="https://seedgenes.org/" target="_blank" rel="noopener"><h3>SeedGenes</h3><p>Genes esenciales para el desarrollo de la semilla en Arabidopsis y sus mutantes.</p><span class="host">seedgenes.org ↗</span></a>
+      <a class="tbx-link" href="https://drnelson.uthsc.edu/" target="_blank" rel="noopener"><h3>Citocromo P450 (D. Nelson)</h3><p>Nomenclatura, secuencias y familias de citocromos P450.</p><span class="host">drnelson.uthsc.edu ↗</span></a>
+    </div>
+  </div>
+  <div class="stack tbx-cat" id="tb-expresion">
+    <h2>Expresión, localización e interacciones</h2>
+    <div class="tbx-grid">
+      <a class="tbx-link" href="https://bar.utoronto.ca/" target="_blank" rel="noopener"><h3>BAR</h3><p>Bio-Analytic Resource: navegadores eFP de expresión, interacciones y genómica de plantas.</p><span class="host">bar.utoronto.ca ↗</span></a>
+      <a class="tbx-link" href="https://bar.utoronto.ca/cell_efp/cgi-bin/cell_efp.cgi" target="_blank" rel="noopener"><h3>Cell eFP</h3><p>Mapa pictográfico de la localización subcelular de una proteína.</p><span class="host">bar.utoronto.ca ↗</span></a>
+      <a class="tbx-link" href="https://suba.live/" target="_blank" rel="noopener"><h3>SUBA</h3><p>Localización subcelular de proteínas de Arabidopsis, experimental y predicha.</p><span class="host">suba.live ↗</span></a>
+      <a class="tbx-link" href="https://croppal.org/" target="_blank" rel="noopener"><h3>CropPAL</h3><p>Localización subcelular de proteínas en cultivos (arroz, trigo, maíz, sorgo y otros).</p><span class="host">croppal.org ↗</span></a>
+      <a class="tbx-link" href="https://genevisible.com/" target="_blank" rel="noopener"><h3>Genevisible</h3><p>Tejidos y condiciones donde un gen se expresa más, a partir de datos públicos.</p><span class="host">genevisible.com ↗</span></a>
+    </div>
+  </div>
+  <div class="stack tbx-cat" id="tb-proteinas">
+    <h2>Proteínas y estructura</h2>
+    <div class="tbx-grid">
+      <a class="tbx-link" href="https://www.uniprot.org/" target="_blank" rel="noopener"><h3>UniProt</h3><p>Secuencias y función de proteínas, revisadas y anotadas.</p><span class="host">uniprot.org ↗</span></a>
+      <a class="tbx-link" href="https://www.ebi.ac.uk/interpro/search/text/" target="_blank" rel="noopener"><h3>InterPro</h3><p>Dominios, familias y sitios funcionales de proteínas.</p><span class="host">ebi.ac.uk ↗</span></a>
+      <a class="tbx-link" href="https://www.rcsb.org/" target="_blank" rel="noopener"><h3>RCSB PDB</h3><p>Estructuras tridimensionales de proteínas y ácidos nucleicos.</p><span class="host">rcsb.org ↗</span></a>
+    </div>
+  </div>
+  <div class="stack tbx-cat" id="tb-rutas">
+    <h2>Rutas metabólicas y ontologías</h2>
+    <div class="tbx-grid">
+      <a class="tbx-link" href="https://plantreactome.gramene.org/index.php?lang=en" target="_blank" rel="noopener"><h3>Plant Reactome</h3><p>Rutas metabólicas y de señalización de plantas, con arroz como referencia.</p><span class="host">plantreactome.gramene.org ↗</span></a>
+      <a class="tbx-link" href="https://reactome.org/" target="_blank" rel="noopener"><h3>Reactome</h3><p>Base de datos de rutas y reacciones biológicas curadas.</p><span class="host">reactome.org ↗</span></a>
+      <a class="tbx-link" href="https://www.plabipd.de/mapman_main.html" target="_blank" rel="noopener"><h3>MapMan</h3><p>Visualiza datos ómicos sobre rutas y procesos de la planta.</p><span class="host">plabipd.de ↗</span></a>
+      <a class="tbx-link" href="https://amigo.geneontology.org/amigo/landing" target="_blank" rel="noopener"><h3>AmiGO</h3><p>Buscador de la Gene Ontology: términos y anotaciones funcionales.</p><span class="host">amigo.geneontology.org ↗</span></a>
+    </div>
+  </div>
+  <div class="stack tbx-cat" id="tb-lab">
+    <h2>Herramientas de laboratorio</h2>
+    <div class="tbx-grid">
+      <a class="tbx-link" href="https://www.ncbi.nlm.nih.gov/tools/primer-blast/" target="_blank" rel="noopener"><h3>Primer-BLAST</h3><p>Diseña iniciadores para PCR y verifica su especificidad.</p><span class="host">ncbi.nlm.nih.gov ↗</span></a>
+      <a class="tbx-link" href="http://ugene.net/" target="_blank" rel="noopener"><h3>UGENE</h3><p>Programa libre de escritorio para análisis de secuencias, alineamientos y clonación.</p><span class="host">ugene.net ↗</span></a>
+      <a class="tbx-link" href="https://www.lenntech.com/calculators/molecular/molecular-weight-calculator.htm" target="_blank" rel="noopener"><h3>Calculadora de peso molecular</h3><p>Peso molecular a partir de una fórmula química, para preparar soluciones.</p><span class="host">lenntech.com ↗</span></a>
+    </div>
+  </div>
+  <div class="stack tbx-cat" id="tb-comunidad">
+    <h2>Comunidad y laboratorios</h2>
+    <div class="tbx-grid">
+      <a class="tbx-link" href="https://community.plantae.org/" target="_blank" rel="noopener"><h3>Plantae</h3><p>Comunidad de ciencia vegetal: noticias, empleos, recursos docentes y foros.</p><span class="host">community.plantae.org ↗</span></a>
+      <a class="tbx-link" href="https://sheenlab.mgh.harvard.edu/main_page.html" target="_blank" rel="noopener"><h3>Sheen Lab (MGH · Harvard)</h3><p>Señalización en plantas y protocolos de expresión transitoria en protoplastos.</p><span class="host">sheenlab.mgh.harvard.edu ↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Dr. Juan Patishtan</span></div>
+</footer>
+
+<script>
+document.querySelectorAll("[data-jump]").forEach(function (b) {
+  b.addEventListener("click", function () { document.getElementById(b.getAttribute("data-jump")).scrollIntoView({ behavior: "smooth" }); });
+});
+</script>
+</body>
+</html>
