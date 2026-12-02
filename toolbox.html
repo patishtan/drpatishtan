@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@500;600&family=Lato:wght@400;700&display=swap">
 <style>
 /* Layout: one narrow reading column with a sticky top nav; views routed on the hash. Palette: Midnight Luxe, Soft Ivory, verde pino, café, Oceanic Luxe, Warm Clay, salvia, arena, gris cálido. */
 :root {
@@ -353,6 +354,67 @@ footer .wrap { padding-block: 24px; display: flex; justify-content: space-betwee
   .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .tabs button { flex: 1 1 20%; padding-inline: 4px; font-size: .78rem; }
 }
+
+/* ===== Toolbox · paleta drpatishtan v3.7 (base plateado-blanco, acentos dorados) ===== */
+:root {
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #2E3238; --muted: #5C6670; --line: #DDE1E6; --soft: #EEF0F3;
+  --accent: #8A6418; --accent-fill: #2E3238; --h1: #2E3238; --h2: #2E3238; --h3: #2E3238;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "Lato", "Segoe UI", system-ui, sans-serif;
+  --label: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --oro: #B8892B; --oro-viejo: #8A6418; --oro-claro: #D9B65C; --paja: #F2D78C; --salvia: #7E8C6A; --pizarra: #5C6670; --grafito: #2E3238; --plata: #9AA1AB;
+  --card: #FFFFFF; --chip: #F1F3F5; --band: #EEF0F3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #2E3238; --surface: #353A41; --ink: #F1F3F5; --muted: #D5D9DF; --line: #4A5059; --soft: #3B4047;
+    --accent: #D9B65C; --accent-fill: #D9B65C; --h1: #FFFFFF; --h2: #F1F3F5; --h3: #FFFFFF;
+    --card: #353A41; --chip: #3B4047; --band: #262A2F; --oro-viejo: #D9B65C; --pizarra: #9AA1AB; --grafito: #D5D9DF;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #2E3238; --surface: #353A41; --ink: #F1F3F5; --muted: #D5D9DF; --line: #4A5059; --soft: #3B4047;
+  --accent: #D9B65C; --accent-fill: #D9B65C; --h1: #FFFFFF; --h2: #F1F3F5; --h3: #FFFFFF;
+  --card: #353A41; --chip: #3B4047; --band: #262A2F; --oro-viejo: #D9B65C; --pizarra: #9AA1AB; --grafito: #D5D9DF;
+}
+body { font-family: var(--body); }
+header.top { border-bottom: 2px solid var(--oro); }
+.brand { font-family: var(--display); font-size: 1.3rem; font-weight: 700; letter-spacing: .01em; }
+nav.main a { font-family: var(--label); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; padding: 6px 9px; }
+nav.main a[aria-current="page"] { background: var(--accent-fill); color: #FFFFFF; box-shadow: inset 0 -2px 0 var(--oro); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) nav.main a[aria-current="page"] { color: #2E3238; } }
+:root[data-theme="dark"] nav.main a[aria-current="page"] { color: #2E3238; }
+.eyebrow { font-family: var(--label); font-weight: 500; letter-spacing: .14em; color: var(--oro-viejo); }
+h1, h2, h3 { font-family: var(--display); letter-spacing: 0; }
+h1 { font-weight: 600; font-size: clamp(2.6rem, 7vw, 3.8rem); }
+#toolbox > .stack:first-child { background: var(--band); border: 1px solid var(--line); border-top: 3px solid var(--oro); border-radius: 12px; padding: clamp(20px, 4vw, 36px); }
+#toolbox .lead { color: var(--muted); font-size: 1.1rem; }
+.tbx-jump button { font-family: var(--label); font-weight: 500; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; background: var(--chip); border-color: var(--line); color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+.tbx-jump button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cat, var(--oro)); flex: none; }
+.tbx-jump button:hover { border-color: var(--oro); background: var(--card); }
+.tbx-jump button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.tbx-cat h2 { font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.3rem); display: flex; align-items: center; gap: 14px; }
+.tbx-cat h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--cat), transparent); opacity: .7; }
+.tbx-link { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--cat, var(--oro)); border-radius: 10px; padding: 18px 18px 16px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.tbx-link:hover { border-color: var(--oro); border-top-color: var(--cat, var(--oro)); box-shadow: 0 6px 18px rgba(46, 50, 56, .10); }
+@media (prefers-reduced-motion: no-preference) { .tbx-link:hover { transform: translateY(-2px); } }
+.tbx-link h3 { font-weight: 700; font-size: 1.35rem; color: var(--h3); }
+.tbx-link p { font-family: var(--body); color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.tbx-link .host { font-family: var(--label); font-weight: 500; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--oro-viejo); }
+.tbx-link:focus-visible { outline: 2px solid var(--oro); }
+footer { border-top: 2px solid var(--oro); background: var(--band); }
+footer .wrap { font-family: var(--label); letter-spacing: .08em; }
+/* acento por categoría */
+#tb-arroz, [data-jump="tb-arroz"] { --cat: #B8892B; }
+#tb-genomas, [data-jump="tb-genomas"] { --cat: #5C6670; }
+#tb-expresion, [data-jump="tb-expresion"] { --cat: #7E8C6A; }
+#tb-proteinas, [data-jump="tb-proteinas"] { --cat: #8A6418; }
+#tb-rutas, [data-jump="tb-rutas"] { --cat: #D9B65C; }
+#tb-sig, [data-jump="tb-sig"] { --cat: #4A5059; }
+#tb-lab, [data-jump="tb-lab"] { --cat: #9AA1AB; }
+#tb-comunidad, [data-jump="tb-comunidad"] { --cat: #7E8C6A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #tb-sig, :root:not([data-theme="light"]) [data-jump="tb-sig"] { --cat: #D5D9DF; } }
+:root[data-theme="dark"] #tb-sig, :root[data-theme="dark"] [data-jump="tb-sig"] { --cat: #D5D9DF; }
 </style>
 </head>
 <body>
